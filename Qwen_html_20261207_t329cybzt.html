@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню правильного питания на 4 недели</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1f15 0%, #0d2818 50%, #0a1f15 100%);
+            color: #e8f5e9;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a4d3a 0%, #0d2818 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 2px solid #2d6b4f;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #4ade80;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(74, 222, 128, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #a7f3d0;
+            opacity: 0.9;
+        }
+
+        .week-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .week-tab {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #1a4d3a 0%, #0d2818 100%);
+            border: 2px solid #2d6b4f;
+            border-radius: 12px;
+            color: #a7f3d0;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .week-tab:hover {
+            background: linear-gradient(135deg, #2d6b4f 0%, #1a4d3a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 222, 128, 0.2);
+        }
+
+        .week-tab.active {
+            background: linear-gradient(135deg, #2d6b4f 0%, #1a4d3a 100%);
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+
+        .week-content {
+            display: none;
+        }
+
+        .week-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .day-button {
+            padding: 20px;
+            background: linear-gradient(135deg, #1a4d3a 0%, #0d2818 100%);
+            border: 2px solid #2d6b4f;
+            border-radius: 15px;
+            color: #e8f5e9;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .day-button:hover {
+            background: linear-gradient(135deg, #2d6b4f 0%, #1a4d3a 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 222, 128, 0.3);
+            border-color: #4ade80;
+        }
+
+        .day-button.active {
+            background: linear-gradient(135deg, #2d6b4f 0%, #1a4d3a 100%);
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+
+        .day-details {
+            display: none;
+            background: linear-gradient(135deg, #1a4d3a 0%, #0d2818 100%);
+            border: 2px solid #2d6b4f;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.4s ease;
+        }
+
+        .day-details.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 5000px; }
+        }
+
+        .macros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(13, 40, 24, 0.5);
+            border-radius: 12px;
+            border: 1px solid #2d6b4f;
+        }
+
+        .macro-item {
+            text-align: center;
+        }
+
+        .macro-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #4ade80;
+            display: block;
+        }
+
+        .macro-label {
+            font-size: 0.9em;
+            color: #a7f3d0;
+            margin-top: 5px;
+        }
+
+        .meal-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(13, 40, 24, 0.3);
+            border-radius: 12px;
+            border-left: 4px solid #4ade80;
+        }
+
+        .meal-title {
+            font-size: 1.3em;
+            color: #4ade80;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .meal-content {
+            line-height: 1.6;
+            color: #e8f5e9;
+            margin-bottom: 15px;
+        }
+
+        .ingredients {
+            background: rgba(10, 31, 21, 0.6);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #2d6b4f;
+        }
+
+        .ingredients-title {
+            color: #a7f3d0;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            color: #e8f5e9;
+        }
+
+        .ingredients-list li:before {
+            content: "⚖️";
+            position: absolute;
+            left: 0;
+        }
+
+        .ingredients-list li strong {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .recipe-title {
+            font-size: 1.1em;
+            color: #a7f3d0;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .recipe-steps {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .recipe-steps li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .recipe-steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .close-button {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #2d6b4f 0%, #1a4d3a 100%);
+            border: 2px solid #4ade80;
+            border-radius: 10px;
+            color: #4ade80;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-button:hover {
+            background: linear-gradient(135deg, #4ade80 0%, #2d6b4f 100%);
+            color: #0d2818;
+        }
+
+        .weight-badge {
+            display: inline-block;
+            background: #2d6b4f;
+            color: #4ade80;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .week-tabs {
+                flex-direction: column;
+            }
+            
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥗 Меню правильного питания</h1>
+            <p class="subtitle">4 недели • 1700+ ккал • Без круп, макарон и сахара • С граммовкой</p>
+        </header>
+
+        <div class="week-tabs">
+            <button class="week-tab active" onclick="showWeek(1)">Неделя 1</button>
+            <button class="week-tab" onclick="showWeek(2)">Неделя 2</button>
+            <button class="week-tab" onclick="showWeek(3)">Неделя 3</button>
+            <button class="week-tab" onclick="showWeek(4)">Неделя 4</button>
+        </div>
+
+        <!-- НЕДЕЛЯ 1 -->
+        <div id="week1" class="week-content active">
+            <div class="days-grid">
+                <button class="day-button" onclick="showDay(1, 1)">Понедельник</button>
+                <button class="day-button" onclick="showDay(1, 2)">Вторник</button>
+                <button class="day-button" onclick="showDay(1, 3)">Среда</button>
+                <button class="day-button" onclick="showDay(1, 4)">Четверг</button>
+                <button class="day-button" onclick="showDay(1, 5)">Пятница</button>
+                <button class="day-button" onclick="showDay(1, 6)">Суббота</button>
+                <button class="day-button" onclick="showDay(1, 7)">Воскресенье</button>
+            </div>
+
+            <div id="day1-1" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Понедельник - Неделя 1</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1820</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">108г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">138г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (720 ккал)</div>
+                    <div class="meal-content">
+                        Яичница из 3 яиц на сливочном масле, ½ авокадо, 30 г твердого сыра
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>15 г</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Сыр твердый (Гауда/Российский) — <strong>30 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду на среднем огне</li>
+                        <li>Добавьте 15 г сливочного масла</li>
+                        <li>Разбейте 3 яйца, жарьте 3-4 минуты</li>
+                        <li>Подавайте с нарезанным авокадо и сыром</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (600 ккал)</div>
+                    <div class="meal-content">
+                        Куриное бедро (запеченное с кожей), брокколи на пару, свежий огурец, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное бедро с кожей (сырое) — <strong>200 г</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Огурец свежий — <strong>150 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи (паприка, чеснок) — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Натрите куриное бедро специями и солью</li>
+                        <li>Запекайте 35-40 минут до золотистой корочки</li>
+                        <li>Брокколи приготовьте на пару 5-7 минут</li>
+                        <li>Подавайте с огурцом и оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из семги, листовой салат, 1 ч. л. меда, 20 г горького шоколада (85%)
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Стейк семги (сырой) — <strong>150 г</strong></li>
+                            <li>Салат листовой (микс) — <strong>100 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду-гриль</li>
+                        <li>Натрите стейк семги солью и перцем</li>
+                        <li>Жарьте по 4-5 минут с каждой стороны</li>
+                        <li>Подавайте на подушке из листового салата</li>
+                        <li>Десерт: мед и шоколад отдельно</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(1, 1)">Закрыть</button>
+            </div>
+
+            <div id="day1-2" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Вторник - Неделя 1</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1790</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">105г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">135г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">16г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (680 ккал)</div>
+                    <div class="meal-content">
+                        Омлет из 3 яиц со шпинатом и сыром фета, 15 г оливок, 10 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Шпинат свежий — <strong>50 г</strong></li>
+                            <li>Сыр фета — <strong>40 г</strong></li>
+                            <li>Оливки (без косточки) — <strong>15 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца с солью и перцем</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Добавьте шпинат, обжаривайте 1 минуту</li>
+                        <li>Влейте яйца, посыпьте фетой</li>
+                        <li>Готовьте 4-5 минут под крышкой</li>
+                        <li>Подавайте с оливками</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Говядина тушеная, цветная капуста (запеченная или на пару), зелень, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говядина (мякоть, сырая) — <strong>180 г</strong></li>
+                            <li>Цветная капуста (сырая) — <strong>200 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте говядину кубиками 3x3 см</li>
+                        <li>Обжарьте на сильном огне 3-4 минуты</li>
+                        <li>Добавьте воду, тушите 1.5 часа до мягкости</li>
+                        <li>Цветную капусту разберите на соцветия</li>
+                        <li>Запеките при 200°C 20 минут или приготовьте на пару</li>
+                        <li>Подавайте с зеленью и оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Треска запеченная, спаржа, 1 ч. л. меда, 15 г миндаля
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Филе трески (сырое) — <strong>180 г</strong></li>
+                            <li>Спаржа свежая — <strong>150 г</strong></li>
+                            <li>Миндаль — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, перец, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 180°C</li>
+                        <li>Филе трески натрите специями, сбрызните лимоном</li>
+                        <li>Запекайте 20-25 минут</li>
+                        <li>Спаржу бланшируйте 3 минуты</li>
+                        <li>Подавайте рыбу со спаржей</li>
+                        <li>Десерт: мед и миндаль</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(1, 2)">Закрыть</button>
+            </div>
+
+            <div id="day1-3" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Среда - Неделя 1</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1850</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">110г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">140г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        Скрэмбл из 3 яиц, 50 г слабосоленой семги, 1 ст. л. сливочного сыра
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Семга слабосоленая — <strong>50 г</strong></li>
+                            <li>Сыр сливочный (творожный) — <strong>30 г (1 ст. л.)</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца в миске</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Влейте яйца, постоянно помешивая</li>
+                        <li>Готовьте 2-3 минуты до кремовой консистенции</li>
+                        <li>Подавайте с семгой и сливочным сыром</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Филе индейки на гриле, кабачки гриль, микс зелени, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Филе индейки (сырое) — <strong>180 г</strong></li>
+                            <li>Кабачок свежий — <strong>200 г</strong></li>
+                            <li>Микс зелени (руккола, шпинат) — <strong>80 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи (итальянские травы) — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите филе индейки специями</li>
+                        <li>Жарьте на гриле по 6-7 минут с каждой стороны</li>
+                        <li>Кабачки нарежьте вдоль пластинами</li>
+                        <li>Обжарьте на гриле 3-4 минуты с каждой стороны</li>
+                        <li>Подавайте с миксом зелени и оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (530 ккал)</div>
+                    <div class="meal-content">
+                        Куриная печень, тушеная в сметане с луком, салат из помидоров и огурцов, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриная печень (сырая) — <strong>180 г</strong></li>
+                            <li>Сметана 20% — <strong>50 г</strong></li>
+                            <li>Лук репчатый — <strong>50 г</strong></li>
+                            <li>Помидор — <strong>100 г</strong></li>
+                            <li>Огурец — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Промойте куриную печень, обсушите</li>
+                        <li>Обжарьте на сковороде 5 минут</li>
+                        <li>Добавьте нарезанный лук, жарьте 3 минуты</li>
+                        <li>Влейте сметану, тушите 10 минут</li>
+                        <li>Подавайте с салатом из помидоров и огурцов</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(1, 3)">Закрыть</button>
+            </div>
+
+            <div id="day1-4" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Четверг - Неделя 1</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1810</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">107г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">137г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">16г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (710 ккал)</div>
+                    <div class="meal-content">
+                        3 вареных яйца, ½ авокадо, 30 г грецких орехов
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Грецкие орехи (ядра) — <strong>30 г</strong></li>
+                            <li>Соль — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Отварите яйца вкрутую (10 минут)</li>
+                        <li>Очистите и разрежьте пополам</li>
+                        <li>Авокадо разрежьте, удалите косточку</li>
+                        <li>Нарежьте мякоть кубиками</li>
+                        <li>Подавайте с грецкими орехами</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (600 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из говядины, стручковая фасоль, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говядина (стейк, сырая) — <strong>180 г</strong></li>
+                            <li>Стручковая фасоль (свежая или замороженная) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, перец, чеснок — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Достаньте стейк из холодильника за 30 минут</li>
+                        <li>Натрите солью и перцем</li>
+                        <li>Разогрейте сковороду до максимума</li>
+                        <li>Жарьте по 3-4 минуты с каждой стороны (medium)</li>
+                        <li>Дайте отдохнуть 5 минут</li>
+                        <li>Стручковую фасоль бланшируйте 4 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Кальмары на гриле, салат из белокочанной капусты и огурца, 1 ч. л. меда, 15 г фундука
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Кальмары (тушки, сырые) — <strong>200 г</strong></li>
+                            <li>Капуста белокочанная — <strong>150 г</strong></li>
+                            <li>Огурец — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Фундук — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Очистите кальмары от пленки</li>
+                        <li>Нарежьте кольцами или оставьте целиком</li>
+                        <li>Жарьте на гриле 2-3 минуты с каждой стороны</li>
+                        <li>Капусту тонко нашинкуйте, помните руками</li>
+                        <li>Добавьте нарезанный огурец</li>
+                        <li>Подавайте кальмары с салатом</li>
+                        <li>Десерт: мед и фундук</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(1, 4)">Закрыть</button>
+            </div>
+
+            <div id="day1-5" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Пятница - Неделя 1</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1830</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">109г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">139г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (690 ккал)</div>
+                    <div class="meal-content">
+                        Яичница с 2 ломтиками говяжьего бекона, помидоры черри, 10 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Бекон говяжий (или из индейки) — <strong>40 г (2 ломтика)</strong></li>
+                            <li>Помидоры черри — <strong>100 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Обжарьте бекон на сухой сковороде до хруста</li>
+                        <li>Переложите на бумажное полотенце</li>
+                        <li>В той же сковороде растопите сливочное масло</li>
+                        <li>Разбейте 3 яйца, жарьте 3-4 минуты</li>
+                        <li>Помидоры черри разрежьте пополам</li>
+                        <li>Подавайте яйца с беконом и помидорами</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Запеченная скумбрия, брокколи, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Скумбрия (целая, сырая) — <strong>250 г</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Лимон — <strong>½ шт</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Очистите скумбрию, натрите специями, сбрызните лимоном</li>
+                        <li>Запекайте 25-30 минут</li>
+                        <li>Брокколи приготовьте на пару 5-7 минут</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (520 ккал)</div>
+                    <div class="meal-content">
+                        Куриное филе, салат из стебля сельдерея и огурца, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное филе (сырое) — <strong>180 г</strong></li>
+                            <li>Стебель сельдерея — <strong>100 г</strong></li>
+                            <li>Огурец — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите куриное филе специями</li>
+                        <li>Запеките при 200°C 25 минут</li>
+                        <li>Сельдерей нарежьте тонкими полосками</li>
+                        <li>Огурец нарежьте полукольцами</li>
+                        <li>Смешайте овощи, заправьте оливковым маслом</li>
+                        <li>Подавайте курицу с салатом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(1, 5)">Закрыть</button>
+            </div>
+
+            <div id="day1-6" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Суббота - Неделя 1</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1800</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">106г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">136г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">16г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        Омлет с шампиньонами и сыром моцарелла, 10 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Шампиньоны свежие — <strong>100 г</strong></li>
+                            <li>Сыр моцарелла — <strong>40 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте шампиньоны пластинками</li>
+                        <li>Обжарьте на сливочном масле 5 минут</li>
+                        <li>Взбейте 3 яйца, влейте к грибам</li>
+                        <li>Посыпьте тертой моцареллой</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Котлеты из говяжьего фарша (без хлеба и муки), цветная капуста, зелень
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говяжий фарш (сырой) — <strong>200 г</strong></li>
+                            <li>Яйцо — <strong>1 шт (≈60 г)</strong></li>
+                            <li>Цветная капуста (сырая) — <strong>200 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Соль, перец, чеснок — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Смешайте фарш с яйцом, солью и специями</li>
+                        <li>Сформируйте 2 котлеты</li>
+                        <li>Обжарьте на сковороде по 5 минут с каждой стороны</li>
+                        <li>Доведите до готовности в духовке 10 минут</li>
+                        <li>Цветную капусту приготовьте на пару</li>
+                        <li>Подавайте с зеленью</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (490 ккал)</div>
+                    <div class="meal-content">
+                        Креветки, салат айсберг, ¼ авокадо, 1 ч. л. меда, 15 г кешью
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Креветки (очищенные, сырые) — <strong>200 г</strong></li>
+                            <li>Салат айсберг — <strong>100 г</strong></li>
+                            <li>Авокадо — <strong>¼ шт (≈40 г мякоти)</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Кешью — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, перец, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разморозьте креветки, обсушите</li>
+                        <li>Обжарьте на сковороде 2-3 минуты</li>
+                        <li>Салат айсберг порвите руками</li>
+                        <li>Авокадо нарежьте кубиками</li>
+                        <li>Смешайте салат с авокадо</li>
+                        <li>Подавайте с креветками</li>
+                        <li>Десерт: мед и кешью</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(1, 6)">Закрыть</button>
+            </div>
+
+            <div id="day1-7" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Воскресенье - Неделя 1</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1840</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">108г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">140г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (720 ккал)</div>
+                    <div class="meal-content">
+                        Шакшука из 3 яиц (томаты, болгарский перец, оливковое масло, без хлеба)
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Помидоры свежие — <strong>150 г</strong></li>
+                            <li>Перец болгарский — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Специи (паприка, кумин) — по вкусу</li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте томаты и перец кубиками</li>
+                        <li>Обжарьте на оливковом масле 5 минут</li>
+                        <li>Добавьте специи (паприка, кумин)</li>
+                        <li>Сделайте углубления, разбейте яйца</li>
+                        <li>Готовьте под крышкой 5-7 минут</li>
+                        <li>Подавайте горячим</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Куриное бедро с кожей, спаржа, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное бедро с кожей (сырое) — <strong>200 г</strong></li>
+                            <li>Спаржа свежая — <strong>150 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Натрите куриное бедро специями</li>
+                        <li>Запекайте 35-40 минут</li>
+                        <li>Спаржу бланшируйте 3 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из тунца, микс салата, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Стейк тунца (сырой) — <strong>150 г</strong></li>
+                            <li>Микс салата — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду-гриль</li>
+                        <li>Натрите стейк тунца солью и перцем</li>
+                        <li>Жарьте по 2-3 минуты с каждой стороны (medium rare)</li>
+                        <li>Подавайте на миксе салата</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(1, 7)">Закрыть</button>
+            </div>
+        </div>
+
+        <!-- НЕДЕЛЯ 2 -->
+        <div id="week2" class="week-content">
+            <div class="days-grid">
+                <button class="day-button" onclick="showDay(2, 1)">Понедельник</button>
+                <button class="day-button" onclick="showDay(2, 2)">Вторник</button>
+                <button class="day-button" onclick="showDay(2, 3)">Среда</button>
+                <button class="day-button" onclick="showDay(2, 4)">Четверг</button>
+                <button class="day-button" onclick="showDay(2, 5)">Пятница</button>
+                <button class="day-button" onclick="showDay(2, 6)">Суббота</button>
+                <button class="day-button" onclick="showDay(2, 7)">Воскресенье</button>
+            </div>
+
+            <div id="day2-1" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Понедельник - Неделя 2</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1810</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">107г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">137г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (710 ккал)</div>
+                    <div class="meal-content">
+                        3 яйца пашот, ½ авокадо, 30 г пармезана
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Сыр пармезан — <strong>30 г</strong></li>
+                            <li>Уксус (для пашот) — <strong>15 мл</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Вскипятите воду, добавьте уксус</li>
+                        <li>Создайте воронку, аккуратно разбейте яйцо</li>
+                        <li>Варите 3 минуты для жидкого желтка</li>
+                        <li>Повторите для остальных яиц</li>
+                        <li>Подавайте с нарезанным авокадо и пармезаном</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (600 ккал)</div>
+                    <div class="meal-content">
+                        Куриные голени (запеченные), брокколи, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриные голени с кожей (сырые) — <strong>250 г (2 шт)</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Натрите голени специями</li>
+                        <li>Запекайте 40-45 минут</li>
+                        <li>Брокколи приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Форель запеченная, кабачки, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Форель (филе, сырое) — <strong>180 г</strong></li>
+                            <li>Кабачок свежий — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, специи, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 180°C</li>
+                        <li>Натрите форель специями, сбрызните лимоном</li>
+                        <li>Запекайте 20-25 минут</li>
+                        <li>Кабачки нарежьте кружочками</li>
+                        <li>Запеките 15 минут при 200°C</li>
+                        <li>Подавайте рыбу с кабачками</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(2, 1)">Закрыть</button>
+            </div>
+
+            <div id="day2-2" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Вторник - Неделя 2</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1830</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">109г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">139г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (720 ккал)</div>
+                    <div class="meal-content">
+                        Омлет с сыром чеддер и зеленью, 30 г грецких орехов, 10 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Сыр чеддер — <strong>40 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>15 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Грецкие орехи (ядра) — <strong>30 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца с солью</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Влейте яйца, посыпьте тертым чеддером</li>
+                        <li>Добавьте рубленую зелень</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                        <li>Подавайте с грецкими орехами</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Говяжий стейк, салат из огурцов и зелени, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говядина (стейк, сырая) — <strong>180 г</strong></li>
+                            <li>Огурец свежий — <strong>150 г</strong></li>
+                            <li>Зелень (петрушка, укроп, кинза) — <strong>30 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Достаньте стейк из холодильника за 30 минут</li>
+                        <li>Натрите солью и перцем</li>
+                        <li>Жарьте на сильном огне по 3-4 минуты</li>
+                        <li>Дайте отдохнуть 5 минут</li>
+                        <li>Огурцы нарежьте кружочками</li>
+                        <li>Смешайте с зеленью и оливковым маслом</li>
+                        <li>Подавайте стейк с салатом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Котлеты из филе индейки, стручковая фасоль, 1 ч. л. меда, 15 г миндаля
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Филе индейки (сырое) — <strong>200 г</strong></li>
+                            <li>Яйцо — <strong>1 шт (≈60 г)</strong></li>
+                            <li>Стручковая фасоль — <strong>200 г</strong></li>
+                            <li>Миндаль — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Пропустите филе индейки через мясорубку</li>
+                        <li>Добавьте яйцо, соль, специи</li>
+                        <li>Сформируйте 2 котлеты</li>
+                        <li>Обжарьте по 5 минут с каждой стороны</li>
+                        <li>Стручковую фасоль бланшируйте 4 минуты</li>
+                        <li>Подавайте котлеты с фасолью</li>
+                        <li>Десерт: мед и миндаль</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(2, 2)">Закрыть</button>
+            </div>
+
+            <div id="day2-3" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Среда - Неделя 2</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1850</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">110г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">141г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        Скрэмбл с лососем и сливочным сыром
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Лосось слабосоленый — <strong>50 г</strong></li>
+                            <li>Сыр сливочный (творожный) — <strong>30 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Влейте яйца, помешивайте</li>
+                        <li>Добавьте кусочки слабосоленого лосося</li>
+                        <li>Готовьте 2-3 минуты</li>
+                        <li>Подавайте со сливочным сыром</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Телятина тушеная, цветная капуста, зелень
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Телятина (мякоть, сырая) — <strong>180 г</strong></li>
+                            <li>Цветная капуста (сырая) — <strong>200 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте телятину кубиками</li>
+                        <li>Обжарьте на сильном огне</li>
+                        <li>Добавьте воду, тушите 2 часа</li>
+                        <li>Цветную капусту приготовьте на пару</li>
+                        <li>Подавайте с зеленью</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (530 ккал)</div>
+                    <div class="meal-content">
+                        Салат с тунцом, вареным яйцом, оливками и оливковым маслом, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Тунец в собственном соку — <strong>120 г (банка)</strong></li>
+                            <li>Яйцо куриное — <strong>1 шт (≈60 г)</strong></li>
+                            <li>Оливки (без косточки) — <strong>30 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Отварите яйцо вкрутую</li>
+                        <li>Слейте жидкость с тунца</li>
+                        <li>Нарежьте яйцо четвертинками</li>
+                        <li>Смешайте тунец, яйцо, оливки</li>
+                        <li>Заправьте оливковым маслом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(2, 3)">Закрыть</button>
+            </div>
+
+            <div id="day2-4" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Четверг - Неделя 2</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1800</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">106г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">136г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">16г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (710 ккал)</div>
+                    <div class="meal-content">
+                        3 вареных яйца, гуакамоле (из ½ авокадо), 2 ломтика твердого сыра
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Лимонный сок — <strong>5 мл</strong></li>
+                            <li>Сыр твердый — <strong>60 г (2 ломтика по 30 г)</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Отварите яйца вкрутую</li>
+                        <li>Разомните авокадо вилкой</li>
+                        <li>Добавьте соль, перец, лимонный сок</li>
+                        <li>Подавайте яйца с гуакамоле и сыром</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (600 ккал)</div>
+                    <div class="meal-content">
+                        Куриное филе на гриле, спаржа, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное филе (сырое) — <strong>180 г</strong></li>
+                            <li>Спаржа свежая — <strong>150 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите филе специями</li>
+                        <li>Жарьте на гриле по 6-7 минут</li>
+                        <li>Спаржу бланшируйте 3 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (490 ккал)</div>
+                    <div class="meal-content">
+                        Кальмары, тушеные в сметане, салат из зелени, 1 ч. л. меда, 15 г фундука
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Кальмары (тушки, сырые) — <strong>200 г</strong></li>
+                            <li>Сметана 20% — <strong>50 г</strong></li>
+                            <li>Зелень (салат, шпинат) — <strong>80 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Фундук — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Очистите кальмары</li>
+                        <li>Нарежьте кольцами</li>
+                        <li>Обжарьте 2 минуты</li>
+                        <li>Добавьте сметану, тушите 10 минут</li>
+                        <li>Подавайте с салатом из зелени</li>
+                        <li>Десерт: мед и фундук</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(2, 4)">Закрыть</button>
+            </div>
+
+            <div id="day2-5" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Пятница - Неделя 2</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1820</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">108г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">138г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (690 ккал)</div>
+                    <div class="meal-content">
+                        Яичница с сыром моцарелла и помидорами, 15 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Сыр моцарелла — <strong>40 г</strong></li>
+                            <li>Помидоры свежие — <strong>150 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>15 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Разбейте 3 яйца</li>
+                        <li>Добавьте нарезанные помидоры</li>
+                        <li>Посыпьте тертой моцареллой</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Запеченная треска, брокколи, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Филе трески (сырое) — <strong>200 г</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Лимон — <strong>½ шт</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 180°C</li>
+                        <li>Натрите треску специями, сбрызните лимоном</li>
+                        <li>Запекайте 20-25 минут</li>
+                        <li>Брокколи приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (520 ккал)</div>
+                    <div class="meal-content">
+                        Тушеные куриные сердечки, огурец, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриные сердечки (сырые) — <strong>200 г</strong></li>
+                            <li>Огурец свежий — <strong>150 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Промойте сердечки</li>
+                        <li>Обжарьте на сковороде 5 минут</li>
+                        <li>Добавьте воду, тушите 40 минут</li>
+                        <li>Огурец нарежьте кружочками</li>
+                        <li>Подавайте сердечки с огурцом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(2, 5)">Закрыть</button>
+            </div>
+
+            <div id="day2-6" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Суббота - Неделя 2</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1840</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">109г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">140г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (720 ккал)</div>
+                    <div class="meal-content">
+                        Омлет с ½ авокадо и слабосоленой форелью
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Форель слабосоленая — <strong>50 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Влейте яйца</li>
+                        <li>Добавьте нарезанное авокадо и форель</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Говядина, тушеная с кабачками и зеленью
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говядина (мякоть, сырая) — <strong>180 г</strong></li>
+                            <li>Кабачок свежий — <strong>200 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте говядину кубиками</li>
+                        <li>Обжарьте на сильном огне</li>
+                        <li>Добавьте нарезанные кабачки</li>
+                        <li>Тушите 1.5 часа</li>
+                        <li>Подавайте с зеленью</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Креветки на гриле, салат из шпината и помидоров черри, 1 ч. л. меда, 15 г кешью
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Креветки (очищенные, сырые) — <strong>200 г</strong></li>
+                            <li>Шпинат свежий — <strong>80 г</strong></li>
+                            <li>Помидоры черри — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Кешью — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, перец, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разморозьте креветки</li>
+                        <li>Жарьте на гриле 2-3 минуты</li>
+                        <li>Шпинат промойте</li>
+                        <li>Помидоры черри разрежьте пополам</li>
+                        <li>Смешайте салат</li>
+                        <li>Подавайте с креветками</li>
+                        <li>Десерт: мед и кешью</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(2, 6)">Закрыть</button>
+            </div>
+
+            <div id="day2-7" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Воскресенье - Неделя 2</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1810</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">107г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">137г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        3 яйца, 15 г оливок, 30 г твердого сыра, 20 г миндаля
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Оливки (без косточки) — <strong>15 г</strong></li>
+                            <li>Сыр твердый — <strong>30 г</strong></li>
+                            <li>Миндаль — <strong>20 г</strong></li>
+                            <li>Соль — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Отварите яйца вкрутую или приготовьте всмятку</li>
+                        <li>Нарежьте сыр ломтиками</li>
+                        <li>Подавайте с оливками и миндалем</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Бедро индейки (запеченное), цветная капуста, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Бедро индейки с кожей (сырое) — <strong>200 г</strong></li>
+                            <li>Цветная капуста (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Натрите бедро специями</li>
+                        <li>Запекайте 40-45 минут</li>
+                        <li>Цветную капусту приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из семги, спаржа, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Стейк семги (сырой) — <strong>150 г</strong></li>
+                            <li>Спаржа свежая — <strong>150 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду-гриль</li>
+                        <li>Натрите стейк специями</li>
+                        <li>Жарьте по 4-5 минут с каждой стороны</li>
+                        <li>Спаржу бланшируйте 3 минуты</li>
+                        <li>Подавайте рыбу со спаржей</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(2, 7)">Закрыть</button>
+            </div>
+        </div>
+
+        <!-- НЕДЕЛЯ 3 -->
+        <div id="week3" class="week-content">
+            <div class="days-grid">
+                <button class="day-button" onclick="showDay(3, 1)">Понедельник</button>
+                <button class="day-button" onclick="showDay(3, 2)">Вторник</button>
+                <button class="day-button" onclick="showDay(3, 3)">Среда</button>
+                <button class="day-button" onclick="showDay(3, 4)">Четверг</button>
+                <button class="day-button" onclick="showDay(3, 5)">Пятница</button>
+                <button class="day-button" onclick="showDay(3, 6)">Суббота</button>
+                <button class="day-button" onclick="showDay(3, 7)">Воскресенье</button>
+            </div>
+
+            <div id="day3-1" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Понедельник - Неделя 3</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1830</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">108г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">139г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (710 ккал)</div>
+                    <div class="meal-content">
+                        Скрэмбл из 3 яиц на масле гхи, ½ авокадо
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Масло гхи — <strong>15 г</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду с маслом гхи</li>
+                        <li>Взбейте 3 яйца</li>
+                        <li>Влейте яйца, постоянно помешивая</li>
+                        <li>Готовьте 2-3 минуты</li>
+                        <li>Подавайте с нарезанным авокадо</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Куриное бедро (запеченное с травами), стручковая фасоль, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное бедро с кожей (сырое) — <strong>200 г</strong></li>
+                            <li>Стручковая фасоль — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Травы (розмарин, тимьян) — по вкусу</li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Натрите бедро травами и специями</li>
+                        <li>Запекайте 35-40 минут</li>
+                        <li>Стручковую фасоль бланшируйте 4 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Дорадо или сибас запеченный, салат из огурцов и зелени, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Дорадо/сибас (целая, сырая) — <strong>300 г</strong></li>
+                            <li>Огурец свежий — <strong>150 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, специи, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 180°C</li>
+                        <li>Очистите рыбу, натрите специями</li>
+                        <li>Запекайте 25-30 минут</li>
+                        <li>Огурцы нарежьте кружочками</li>
+                        <li>Смешайте с зеленью</li>
+                        <li>Подавайте рыбу с салатом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(3, 1)">Закрыть</button>
+            </div>
+
+            <div id="day3-2" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Вторник - Неделя 3</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1800</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">106г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">136г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">16г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (680 ккал)</div>
+                    <div class="meal-content">
+                        Омлет с грибами и сыром фета, 15 г оливок, 10 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Шампиньоны свежие — <strong>100 г</strong></li>
+                            <li>Сыр фета — <strong>40 г</strong></li>
+                            <li>Оливки (без косточки) — <strong>15 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте грибы пластинками</li>
+                        <li>Обжарьте на сливочном масле 5 минут</li>
+                        <li>Взбейте 3 яйца, влейте к грибам</li>
+                        <li>Добавьте фету и оливки</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Говяжий фарш, тушеный с кабачком и зеленью
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говяжий фарш (сырой) — <strong>200 г</strong></li>
+                            <li>Кабачок свежий — <strong>200 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Обжарьте фарш на сковороде</li>
+                        <li>Добавьте нарезанный кабачок</li>
+                        <li>Тушите 30 минут</li>
+                        <li>Подавайте с зеленью</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (510 ккал)</div>
+                    <div class="meal-content">
+                        Куриная грудка, салат из стебля сельдерея и огурца, 1 ч. л. меда, 15 г грецких орехов
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриная грудка (сырая) — <strong>180 г</strong></li>
+                            <li>Стебель сельдерея — <strong>100 г</strong></li>
+                            <li>Огурец — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Грецкие орехи (ядра) — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите грудку специями</li>
+                        <li>Запеките при 200°C 25 минут</li>
+                        <li>Сельдерей нарежьте тонкими полосками</li>
+                        <li>Огурец нарежьте полукольцами</li>
+                        <li>Смешайте салат</li>
+                        <li>Подавайте курицу с салатом</li>
+                        <li>Десерт: мед и грецкие орехи</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(3, 2)">Закрыть</button>
+            </div>
+
+            <div id="day3-3" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Среда - Неделя 3</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1850</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">110г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">141г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        3 вареных яйца, 50 г слабосоленой скумбрии, 1 ст. л. сливочного сыра
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Скумбрия слабосоленая — <strong>50 г</strong></li>
+                            <li>Сыр сливочный (творожный) — <strong>30 г (1 ст. л.)</strong></li>
+                            <li>Соль — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Отварите яйца вкрутую</li>
+                        <li>Нарежьте скумбрию кусочками</li>
+                        <li>Подавайте яйца со скумбрией и сливочным сыром</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из индейки, брокколи на пару, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Стейк индейки (сырой) — <strong>180 г</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите стейк специями</li>
+                        <li>Жарьте на гриле по 6-7 минут</li>
+                        <li>Брокколи приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (530 ккал)</div>
+                    <div class="meal-content">
+                        Кальмары на гриле, микс салата, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Кальмары (тушки, сырые) — <strong>200 г</strong></li>
+                            <li>Микс салата — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Очистите кальмары</li>
+                        <li>Жарьте на гриле 2-3 минуты</li>
+                        <li>Подавайте на миксе салата</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(3, 3)">Закрыть</button>
+            </div>
+
+            <div id="day3-4" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Четверг - Неделя 3</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1820</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">108г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">138г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (690 ккал)</div>
+                    <div class="meal-content">
+                        Яичница с беконом из индейки, помидоры черри, 30 г сыра, 10 г масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Бекон из индейки — <strong>40 г (2 ломтика)</strong></li>
+                            <li>Помидоры черри — <strong>100 г</strong></li>
+                            <li>Сыр твердый — <strong>30 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Обжарьте бекон из индейки</li>
+                        <li>Разбейте 3 яйца на сковороду</li>
+                        <li>Добавьте помидоры черри</li>
+                        <li>Посыпьте сыром</li>
+                        <li>Готовьте 3-4 минуты</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Треска, запеченная с кабачками и оливковым маслом
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Филе трески (сырое) — <strong>200 г</strong></li>
+                            <li>Кабачок свежий — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 180°C</li>
+                        <li>Нарежьте кабачки кружочками</li>
+                        <li>Выложите на противень, сбрызните маслом</li>
+                        <li>Сверху положите треску</li>
+                        <li>Запекайте 25 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (520 ккал)</div>
+                    <div class="meal-content">
+                        Говядина тушеная, цветная капуста, 1 ч. л. меда, 15 г миндаля
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говядина (мякоть, сырая) — <strong>180 г</strong></li>
+                            <li>Цветная капуста (сырая) — <strong>200 г</strong></li>
+                            <li>Миндаль — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте говядину кубиками</li>
+                        <li>Обжарьте, добавьте воду</li>
+                        <li>Тушите 1.5 часа</li>
+                        <li>Цветную капусту приготовьте на пару</li>
+                        <li>Подавайте говядину с капустой</li>
+                        <li>Десерт: мед и миндаль</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(3, 4)">Закрыть</button>
+            </div>
+
+            <div id="day3-5" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Пятница - Неделя 3</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1810</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">107г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">137г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        Омлет со шпинатом и моцареллой, 15 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Шпинат свежий — <strong>50 г</strong></li>
+                            <li>Сыр моцарелла — <strong>40 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>15 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Добавьте шпинат, обжарьте 1 минуту</li>
+                        <li>Влейте яйца, посыпьте моцареллой</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Куриные голени, спаржа, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриные голени с кожей (сырые) — <strong>250 г (2 шт)</strong></li>
+                            <li>Спаржа свежая — <strong>150 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Натрите голени специями</li>
+                        <li>Запекайте 40 минут</li>
+                        <li>Спаржу бланшируйте 3 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Салат с креветками, ½ авокадо и вареным яйцом, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Креветки (очищенные, сырые) — <strong>150 г</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Яйцо куриное — <strong>1 шт (≈60 г)</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Отварите яйцо вкрутую</li>
+                        <li>Обжарьте креветки 2-3 минуты</li>
+                        <li>Нарежьте авокадо кубиками</li>
+                        <li>Смешайте все ингредиенты</li>
+                        <li>Заправьте оливковым маслом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(3, 5)">Закрыть</button>
+            </div>
+
+            <div id="day3-6" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Суббота - Неделя 3</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1840</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">109г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">140г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (720 ккал)</div>
+                    <div class="meal-content">
+                        Шакшука из 3 яиц с сыром фета и оливковым маслом
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Помидоры свежие — <strong>150 г</strong></li>
+                            <li>Перец болгарский — <strong>100 г</strong></li>
+                            <li>Сыр фета — <strong>40 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Специи (паприка, кумин) — по вкусу</li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте томаты и перец</li>
+                        <li>Обжарьте на оливковом масле</li>
+                        <li>Добавьте специи</li>
+                        <li>Сделайте углубления, разбейте яйца</li>
+                        <li>Посыпьте фетой</li>
+                        <li>Готовьте под крышкой 5-7 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Телятина, стручковая фасоль, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Телятина (мякоть, сырая) — <strong>180 г</strong></li>
+                            <li>Стручковая фасоль — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте телятину кубиками</li>
+                        <li>Обжарьте на сильном огне</li>
+                        <li>Добавьте воду, тушите 2 часа</li>
+                        <li>Стручковую фасоль бланшируйте 4 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Скумбрия запеченная, салат из зелени и огурцов, 1 ч. л. меда, 15 г фундука
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Скумбрия (целая, сырая) — <strong>250 г</strong></li>
+                            <li>Огурец свежий — <strong>150 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Фундук — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, специи, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Очистите скумбрию</li>
+                        <li>Натрите специями</li>
+                        <li>Запекайте 25-30 минут</li>
+                        <li>Огурцы нарежьте кружочками</li>
+                        <li>Смешайте с зеленью</li>
+                        <li>Подавайте рыбу с салатом</li>
+                        <li>Десерт: мед и фундук</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(3, 6)">Закрыть</button>
+            </div>
+
+            <div id="day3-7" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Воскресенье - Неделя 3</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1830</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">108г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">139г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (710 ккал)</div>
+                    <div class="meal-content">
+                        3 яйца пашот, гуакамоле, 30 г пармезана
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Лимонный сок — <strong>5 мл</strong></li>
+                            <li>Сыр пармезан — <strong>30 г</strong></li>
+                            <li>Уксус (для пашот) — <strong>15 мл</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Вскипятите воду с уксусом</li>
+                        <li>Приготовьте яйца пашот (3 минуты)</li>
+                        <li>Разомните авокадо для гуакамоле</li>
+                        <li>Подавайте яйца с гуакамоле и пармезаном</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Куриное филе, брокколи, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное филе (сырое) — <strong>180 г</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите филе специями</li>
+                        <li>Запеките при 200°C 25 минут</li>
+                        <li>Брокколи приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из тунца, салат айсберг, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Стейк тунца (сырой) — <strong>150 г</strong></li>
+                            <li>Салат айсберг — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду-гриль</li>
+                        <li>Натрите стейк специями</li>
+                        <li>Жарьте по 2-3 минуты с каждой стороны</li>
+                        <li>Салат айсберг порвите руками</li>
+                        <li>Подавайте стейк с салатом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(3, 7)">Закрыть</button>
+            </div>
+        </div>
+
+        <!-- НЕДЕЛЯ 4 -->
+        <div id="week4" class="week-content">
+            <div class="days-grid">
+                <button class="day-button" onclick="showDay(4, 1)">Понедельник</button>
+                <button class="day-button" onclick="showDay(4, 2)">Вторник</button>
+                <button class="day-button" onclick="showDay(4, 3)">Среда</button>
+                <button class="day-button" onclick="showDay(4, 4)">Четверг</button>
+                <button class="day-button" onclick="showDay(4, 5)">Пятница</button>
+                <button class="day-button" onclick="showDay(4, 6)">Суббота</button>
+                <button class="day-button" onclick="showDay(4, 7)">Воскресенье</button>
+            </div>
+
+            <div id="day4-1" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Понедельник - Неделя 4</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1850</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">110г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">141г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        Скрэмбл с ½ авокадо и слабосоленой семгой
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Семга слабосоленая — <strong>50 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Влейте яйца, помешивайте</li>
+                        <li>Добавьте нарезанное авокадо и семгу</li>
+                        <li>Готовьте 2-3 минуты</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Говяжий стейк, кабачки гриль, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говядина (стейк, сырая) — <strong>180 г</strong></li>
+                            <li>Кабачок свежий — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, перец, чеснок — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите стейк специями</li>
+                        <li>Жарьте на сильном огне по 3-4 минуты</li>
+                        <li>Кабачки нарежьте вдоль</li>
+                        <li>Обжарьте на гриле 3-4 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (530 ккал)</div>
+                    <div class="meal-content">
+                        Куриная печень, тушеная в сметане, салат из огурцов, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриная печень (сырая) — <strong>180 г</strong></li>
+                            <li>Сметана 20% — <strong>50 г</strong></li>
+                            <li>Огурец свежий — <strong>150 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Промойте печень</li>
+                        <li>Обжарьте 5 минут</li>
+                        <li>Добавьте сметану, тушите 10 минут</li>
+                        <li>Огурцы нарежьте кружочками</li>
+                        <li>Подавайте печень с салатом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(4, 1)">Закрыть</button>
+            </div>
+
+            <div id="day4-2" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Вторник - Неделя 4</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1800</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">106г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">136г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">16г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (710 ккал)</div>
+                    <div class="meal-content">
+                        3 вареных яйца, 30 г грецких орехов, 2 ломтика жирного сыра
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Грецкие орехи (ядра) — <strong>30 г</strong></li>
+                            <li>Сыр жирный твердый — <strong>60 г (2 ломтика по 30 г)</strong></li>
+                            <li>Соль — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Отварите яйца вкрутую</li>
+                        <li>Нарежьте сыр ломтиками</li>
+                        <li>Подавайте с грецкими орехами</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (600 ккал)</div>
+                    <div class="meal-content">
+                        Филе индейки, цветная капуста, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Филе индейки (сырое) — <strong>180 г</strong></li>
+                            <li>Цветная капуста (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите филе специями</li>
+                        <li>Запеките при 200°C 25 минут</li>
+                        <li>Цветную капусту приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (490 ккал)</div>
+                    <div class="meal-content">
+                        Дорадо запеченная, стручковая фасоль, 1 ч. л. меда, 15 г кешью
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Дорадо (целая, сырая) — <strong>300 г</strong></li>
+                            <li>Стручковая фасоль — <strong>200 г</strong></li>
+                            <li>Кешью — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, специи, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 180°C</li>
+                        <li>Очистите рыбу, натрите специями</li>
+                        <li>Запекайте 25-30 минут</li>
+                        <li>Стручковую фасоль бланшируйте 4 минуты</li>
+                        <li>Подавайте рыбу с фасолью</li>
+                        <li>Десерт: мед и кешью</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(4, 2)">Закрыть</button>
+            </div>
+
+            <div id="day4-3" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Среда - Неделя 4</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1820</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">108г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">138г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (690 ккал)</div>
+                    <div class="meal-content">
+                        Омлет с сыром чеддер и зеленью, 15 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Сыр чеддер — <strong>40 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>15 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>15 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Влейте яйца, посыпьте чеддером</li>
+                        <li>Добавьте зелень</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Куриное бедро, брокколи, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное бедро с кожей (сырое) — <strong>200 г</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Натрите бедро специями</li>
+                        <li>Запекайте 35-40 минут</li>
+                        <li>Брокколи приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (520 ккал)</div>
+                    <div class="meal-content">
+                        Котлеты из говядины, салат из зелени и помидоров черри, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говяжий фарш (сырой) — <strong>200 г</strong></li>
+                            <li>Яйцо — <strong>1 шт (≈60 г)</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Помидоры черри — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Смешайте фарш с яйцом и специями</li>
+                        <li>Сформируйте 2 котлеты</li>
+                        <li>Обжарьте по 5 минут с каждой стороны</li>
+                        <li>Помидоры черри разрежьте пополам</li>
+                        <li>Смешайте с зеленью</li>
+                        <li>Подавайте котлеты с салатом</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(4, 3)">Закрыть</button>
+            </div>
+
+            <div id="day4-4" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Четверг - Неделя 4</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1810</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">107г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">137г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (680 ккал)</div>
+                    <div class="meal-content">
+                        Яичница с грибами и сыром фета, 10 г сливочного масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Шампиньоны свежие — <strong>100 г</strong></li>
+                            <li>Сыр фета — <strong>40 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте грибы пластинками</li>
+                        <li>Обжарьте на сливочном масле</li>
+                        <li>Разбейте 3 яйца</li>
+                        <li>Посыпьте фетой</li>
+                        <li>Готовьте 3-4 минуты</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (610 ккал)</div>
+                    <div class="meal-content">
+                        Треска, тушеная с кабачками и зеленью
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Филе трески (сырое) — <strong>200 г</strong></li>
+                            <li>Кабачок свежий — <strong>200 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте кабачки кубиками</li>
+                        <li>Обжарьте на сковороде</li>
+                        <li>Добавьте треску</li>
+                        <li>Тушите 15 минут</li>
+                        <li>Подавайте с зеленью</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (520 ккал)</div>
+                    <div class="meal-content">
+                        Кальмары, салат из капусты и огурца, 1 ч. л. меда, 15 г миндаля
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Кальмары (тушки, сырые) — <strong>200 г</strong></li>
+                            <li>Капуста белокочанная — <strong>150 г</strong></li>
+                            <li>Огурец — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Миндаль — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Очистите кальмары</li>
+                        <li>Нарежьте кольцами</li>
+                        <li>Обжарьте 2-3 минуты</li>
+                        <li>Капусту нашинкуйте, помните</li>
+                        <li>Добавьте нарезанный огурец</li>
+                        <li>Подавайте кальмары с салатом</li>
+                        <li>Десерт: мед и миндаль</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(4, 4)">Закрыть</button>
+            </div>
+
+            <div id="day4-5" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Пятница - Неделя 4</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1830</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">109г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">139г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">17г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (710 ккал)</div>
+                    <div class="meal-content">
+                        3 яйца, ½ авокадо, 15 г оливок
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Авокадо — <strong>½ шт (≈80 г мякоти)</strong></li>
+                            <li>Оливки (без косточки) — <strong>15 г</strong></li>
+                            <li>Соль — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Приготовьте яйца (вареные или жареные)</li>
+                        <li>Нарежьте авокадо</li>
+                        <li>Подавайте с оливками</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из индейки, спаржа, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Стейк индейки (сырой) — <strong>180 г</strong></li>
+                            <li>Спаржа свежая — <strong>150 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите стейк специями</li>
+                        <li>Жарьте на гриле по 6-7 минут</li>
+                        <li>Спаржу бланшируйте 3 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Креветки на гриле, микс салата, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Креветки (очищенные, сырые) — <strong>200 г</strong></li>
+                            <li>Микс салата — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разморозьте креветки</li>
+                        <li>Жарьте на гриле 2-3 минуты</li>
+                        <li>Подавайте на миксе салата</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(4, 5)">Закрыть</button>
+            </div>
+
+            <div id="day4-6" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Суббота - Неделя 4</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1840</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">109г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">140г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (720 ккал)</div>
+                    <div class="meal-content">
+                        Шакшука из 3 яиц (томаты, перец, оливковое масло)
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Помидоры свежие — <strong>150 г</strong></li>
+                            <li>Перец болгарский — <strong>100 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Специи (паприка, кумин) — по вкусу</li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте томаты и перец</li>
+                        <li>Обжарьте на оливковом масле</li>
+                        <li>Добавьте специи</li>
+                        <li>Разбейте яйца</li>
+                        <li>Готовьте под крышкой 5-7 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Говядина тушеная, стручковая фасоль, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Говядина (мякоть, сырая) — <strong>180 г</strong></li>
+                            <li>Стручковая фасоль — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Нарежьте говядину кубиками</li>
+                        <li>Обжарьте, добавьте воду</li>
+                        <li>Тушите 1.5 часа</li>
+                        <li>Стручковую фасоль бланшируйте 4 минуты</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (500 ккал)</div>
+                    <div class="meal-content">
+                        Скумбрия, салат из огурцов и зелени, 1 ч. л. меда, 15 г фундука
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Скумбрия (целая, сырая) — <strong>250 г</strong></li>
+                            <li>Огурец свежий — <strong>150 г</strong></li>
+                            <li>Зелень (петрушка, укроп) — <strong>20 г</strong></li>
+                            <li>Масло оливковое — <strong>10 мл</strong></li>
+                            <li>Фундук — <strong>15 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Соль, специи, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте духовку до 200°C</li>
+                        <li>Запеките скумбрию 25-30 минут</li>
+                        <li>Огурцы нарежьте кружочками</li>
+                        <li>Смешайте с зеленью</li>
+                        <li>Подавайте рыбу с салатом</li>
+                        <li>Десерт: мед и фундук</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(4, 6)">Закрыть</button>
+            </div>
+
+            <div id="day4-7" class="day-details">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">Воскресенье - Неделя 4</h2>
+                
+                <div class="macros">
+                    <div class="macro-item">
+                        <span class="macro-value">1850</span>
+                        <div class="macro-label">Ккал</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">110г</span>
+                        <div class="macro-label">Белки</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">141г</span>
+                        <div class="macro-label">Жиры</div>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-value">18г</span>
+                        <div class="macro-label">Углеводы</div>
+                    </div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍳 Завтрак (700 ккал)</div>
+                    <div class="meal-content">
+                        Омлет с лососем и сливочным сыром, 10 г масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Яйца куриные — <strong>3 шт (≈180 г)</strong></li>
+                            <li>Лосось слабосоленый — <strong>50 г</strong></li>
+                            <li>Сыр сливочный (творожный) — <strong>30 г</strong></li>
+                            <li>Масло сливочное 82.5% — <strong>10 г</strong></li>
+                            <li>Соль, перец — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Взбейте 3 яйца</li>
+                        <li>Разогрейте сковороду со сливочным маслом</li>
+                        <li>Влейте яйца</li>
+                        <li>Добавьте лосось и сливочный сыр</li>
+                        <li>Готовьте под крышкой 4-5 минут</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🥗 Обед (620 ккал)</div>
+                    <div class="meal-content">
+                        Куриное филе, цветная капуста, 1 ст. л. оливкового масла
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Куриное филе (сырое) — <strong>180 г</strong></li>
+                            <li>Цветная капуста (сырая) — <strong>200 г</strong></li>
+                            <li>Масло оливковое — <strong>15 мл (1 ст. л.)</strong></li>
+                            <li>Соль, специи — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Натрите филе специями</li>
+                        <li>Запеките при 200°C 25 минут</li>
+                        <li>Цветную капусту приготовьте на пару</li>
+                        <li>Подавайте с оливковым маслом</li>
+                    </ul>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-title">🍽️ Ужин (530 ккал)</div>
+                    <div class="meal-content">
+                        Стейк из семги, брокколи, 1 ч. л. меда, 20 г шоколада
+                    </div>
+                    <div class="ingredients">
+                        <div class="ingredients-title">📋 Ингредиенты:</div>
+                        <ul class="ingredients-list">
+                            <li>Стейк семги (сырой) — <strong>150 г</strong></li>
+                            <li>Брокколи (сырая) — <strong>200 г</strong></li>
+                            <li>Мед натуральный — <strong>7 г (1 ч. л.)</strong></li>
+                            <li>Шоколад горький 85% — <strong>20 г</strong></li>
+                            <li>Соль, перец, лимон — по вкусу</li>
+                        </ul>
+                    </div>
+                    <div class="recipe-title">Приготовление:</div>
+                    <ul class="recipe-steps">
+                        <li>Разогрейте сковороду-гриль</li>
+                        <li>Натрите стейк специями</li>
+                        <li>Жарьте по 4-5 минут с каждой стороны</li>
+                        <li>Брокколи приготовьте на пару</li>
+                        <li>Подавайте рыбу с брокколи</li>
+                        <li>Десерт: мед и шоколад</li>
+                    </ul>
+                </div>
+
+                <button class="close-button" onclick="closeDay(4, 7)">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showWeek(weekNum) {
+            document.querySelectorAll('.week-content').forEach(week => {
+                week.classList.remove('active');
+            });
+            document.querySelectorAll('.week-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById('week' + weekNum).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showDay(weekNum, dayNum) {
+            document.querySelectorAll('#week' + weekNum + ' .day-details').forEach(day => {
+                day.classList.remove('active');
+            });
+            document.querySelectorAll('#week' + weekNum + ' .day-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            document.getElementById('day' + weekNum + '-' + dayNum).classList.add('active');
+            event.target.classList.add('active');
+            document.getElementById('day' + weekNum + '-' + dayNum).scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'nearest' 
+            });
+        }
+
+        function closeDay(weekNum, dayNum) {
+            document.getElementById('day' + weekNum + '-' + dayNum).classList.remove('active');
+            document.querySelectorAll('#week' + weekNum + ' .day-button').forEach(button => {
+                button.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>
